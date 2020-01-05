@@ -580,7 +580,7 @@ Here is a slightly simplified picture of a PointedGraphWeb in the style of the p
 ```Scala
 @ val cache = new Cache()
 cache: Cache = ammonite.$sess.cmd162$Cache@64454830
-@ val bblFuture = cache.getPointed(URI("http://bblfish.net/people/henry/card#me"))
+@ val bblFuture = cache.getPointed(URI("https://bblfish.net/people/henry/card#me"))
 res164: Future[HttpResponse[Try[org.openrdf.model.Model]]] = Future(<not completed>)
 ```
 
@@ -598,7 +598,7 @@ means digging through a few layers of this layer monad.
 ```Scala
 @ val pgw = bblFuture.value.get.get
 pwg: cache.PointedGraphWeb = PointedGraphWeb(
-  http://bblfish.net/people/henry/card,
+  https://bblfish.net/people/henry/card,
   org.w3.banana.PointedGraph$$anon$1@34245b5d,
   Map(...))
 ```
