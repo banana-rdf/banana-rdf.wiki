@@ -6041,7 +6041,7 @@
 	<key>MasterSheets</key>
 	<array/>
 	<key>ModificationDate</key>
-	<string>2017-07-14 13:17:59 +0000</string>
+	<string>2017-08-17 13:46:47 +0000</string>
 	<key>Modifier</key>
 	<string>Henry Story</string>
 	<key>NotesVisible</key>
@@ -6068,11 +6068,6 @@
 		<array>
 			<string>float</string>
 			<string>18</string>
-		</array>
-		<key>NSPaperName</key>
-		<array>
-			<string>string</string>
-			<string>A4</string>
 		</array>
 		<key>NSPaperSize</key>
 		<array>
@@ -6134,15 +6129,15 @@
 		<key>TopSlabHeight</key>
 		<real>33</real>
 		<key>VisibleRegion</key>
-		<string>{{0, 257.29166666666669}, {964.58333333333337, 758.33333333333326}}</string>
+		<string>{{0, 0}, {0, 0}}</string>
 		<key>Zoom</key>
-		<real>0.95999999999999996</real>
+		<real>0.0</real>
 		<key>ZoomValues</key>
 		<array>
 			<array>
 				<string>Canvas 1</string>
+				<real>0.95999997854232788</real>
 				<real>0.95999999999999996</real>
-				<real>0.89000000000000001</real>
 			</array>
 		</array>
 	</dict>
