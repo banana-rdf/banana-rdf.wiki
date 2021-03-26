@@ -20,30 +20,28 @@ You can then do something like the following:
 
 */
 
-import coursier.core.Authentication, coursier.MavenRepository
 
-interp.repositories() ++= Seq(MavenRepository(
-  "http://bblfish.net/work/repo/snapshots/"
-  ))
-
-@
-
-import $ivy.`org.w3::banana-jena:0.8.5-SNAPSHOT`
+//import $ivy.`org.w3::banana-jena:0.8.5-SNAPSHOT`
+import $ivy.`org.w3::banana-rdf4j:0.8.5-SNAPSHOT`
+import $ivy.`org.scalaj::scalaj-http:2.4.2`
 // import $file.RDFaBananaParser, RDFaBananaParser.SesameRDFaReader
 import org.w3.banana._
 import org.w3.banana.syntax._
-import org.w3.banana.jena.Jena
-import Jena._
-import Jena.ops._
+import org.w3.banana.rdf4j.Rdf4j
+//import Jena._
+//import Jena.ops._
+import Rdf4j._
+import Rdf4j.ops._
 import scalaj.http._
 
-type Rdf = Jena
+type Rdf = Rdf4j  // or use Jena
 
 val foaf = FOAFPrefix[Rdf]
 
 import scala.util.{Try,Success,Failure}
 
 case class IOException(docURL: Rdf#URI, e: java.lang.Throwable ) extends java.lang.Exception
+
 def fetch(docUrl: Rdf#URI): Try[HttpResponse[scala.util.Try[Rdf#Graph]]] = {
   assert (docUrl == docUrl.fragmentLess)
   Try( //we want to catch connection exceptions
