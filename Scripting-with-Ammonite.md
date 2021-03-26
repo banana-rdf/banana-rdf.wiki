@@ -20,11 +20,11 @@ In particular it should prove to be a great tool to start exploring the semantic
 
 ## Ammonite and Banana-RDF
 
-1) Download [Ammonite Shell](http://ammonite.io/#Ammonite-Shell) as described on their documentation page.  For the newly released Ammonite 1.0 (4 July 2017) it is as easy as running the following two lines from the command line
+1) Download [Ammonite Shell](http://ammonite.io/#Ammonite-Shell) as described on their documentation page.  For the newly released Ammonite 2.0.1 it is as easy as running the following two lines from the command line
 
 ```bash
-$ mkdir -p ~/.ammonite && curl -L -o ~/.ammonite/predef.sc https://git.io/vHaKQ
-$ sudo curl -L -o /usr/local/bin/amm https://git.io/vQEhd && sudo chmod +x /usr/local/bin/amm && amm
+mkdir -p ~/.ammonite && curl -L -o ~/.ammonite/predef.sc https://git.io/vHaKQ
+sudo sh -c '(echo "#!/usr/bin/env sh" && curl -L https://github.com/lihaoyi/Ammonite/releases/download/2.0.1/2.12-2.0.1) > /usr/local/bin/amm && chmod +x /usr/local/bin/amm' && amm
 ```
 
    but check the latest on [their excellently documented web site](http://ammonite.io/#Ammonite-Shell) - (and update this wiki if there is a change).   
@@ -40,12 +40,10 @@ $ amm
 3) Import the banana-rdf libraries. To to this run the following at the `@` command prompt, which will be specific to your environment. I have removed the `@` prompt from may of these examples to make copy and pasting easier. After each of these lines you will see a response from the command prompt.
 
 ```Scala
-import coursier.core.Authentication, coursier.MavenRepository
-
-interp.repositories() ++= Seq(MavenRepository(
-  "http://bblfish.net/work/repo/snapshots/"
-  ))
-
+import coursierapi.MavenRepository
+ interp.repositories.update(
+   interp.repositories() ::: List(MavenRepository.of("http://bblfish.net/work/repo/snapshots/"))
+ )
 import $ivy.`org.w3::banana-sesame:0.8.4-SNAPSHOT`
 ```
 
@@ -211,13 +209,13 @@ First, let us load a simple Scala wrapper around the Java HTTP library,
 @ interp.load.ivy("org.scalaj" %% "scalaj-http" % "2.3.0")
 ```
 
-We can now start using banana-rdf on real data. One question of interest could be what this `http://bblfish.net/people/henry/card#me` url refers to in the graph above. So let's see what the web tells us.
+We can now start using banana-rdf on real data. One question of interest could be what this `https://bblfish.net/people/henry/card#me` url refers to in the graph above. So let's see what the web tells us.
 
 ```Scala
 @ import scalaj.http._
 import scalaj.http._
-@ val bblUrl = URI("http://bblfish.net/people/henry/card#me")
-bblUrl: Sesame#URI = http://bblfish.net/people/henry/card#me
+@ val bblUrl = URI("https://bblfish.net/people/henry/card#me")
+bblUrl: Sesame#URI = https://bblfish.net/people/henry/card#me
 ```
 
 The HTTP RFC does not allow one to make requests with fragment
@@ -237,7 +235,7 @@ So we remove the fragment before making the HTTP request.
 
 ```Scala
 @ bblUrl.fragmentLess
-res63: Sesame#URI = http://bblfish.net/people/henry/card
+res63: Sesame#URI = https://bblfish.net/people/henry/card
 @ val bblReq = Http( bblUrl.fragmentLess.toString )
 bblReq: HttpRequest = HttpRequest(
   "http://bblfish.net/people/henry/card",
@@ -582,7 +580,7 @@ Here is a slightly simplified picture of a PointedGraphWeb in the style of the p
 ```Scala
 @ val cache = new Cache()
 cache: Cache = ammonite.$sess.cmd162$Cache@64454830
-@ val bblFuture = cache.getPointed(URI("http://bblfish.net/people/henry/card#me"))
+@ val bblFuture = cache.getPointed(URI("https://bblfish.net/people/henry/card#me"))
 res164: Future[HttpResponse[Try[org.openrdf.model.Model]]] = Future(<not completed>)
 ```
 
@@ -600,7 +598,7 @@ means digging through a few layers of this layer monad.
 ```Scala
 @ val pgw = bblFuture.value.get.get
 pwg: cache.PointedGraphWeb = PointedGraphWeb(
-  http://bblfish.net/people/henry/card,
+  https://bblfish.net/people/henry/card,
   org.w3.banana.PointedGraph$$anon$1@34245b5d,
   Map(...))
 ```
